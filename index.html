@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMELIE·AI — Construction software for the device</title>
+  <meta name="description" content="Offline-first construction planning and site tools from AMELIE·AI. Available on the Microsoft Store. One-time purchase options — no forced subscription.">
+  <meta name="theme-color" content="#0a1628">
+  <style>
+    :root {
+      --bg: #070d18;
+      --card: #0f1a2e;
+      --card2: #132238;
+      --line: #1e3352;
+      --tx: #e8eef8;
+      --mt: #8fa3bf;
+      --ac: #38b6ff;
+      --ok: #34d399;
+      --gold: #d4a017;
+      --risk: #f87171;
+      --archie: #34d399;
+      --logic: #d4a017;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--tx);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--ac); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      text-align: center;
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+    header .brand {
+      width: 96px; height: 96px;
+      border-radius: 22px;
+      margin: 0 auto 16px;
+      display: block;
+      box-shadow: 0 8px 32px rgba(56,182,255,.28);
+    }
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    header .tag {
+      color: var(--mt);
+      margin-top: 8px;
+      font-size: 1.05rem;
+    }
+    .badge-row {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center; margin-top: 16px;
+    }
+    .badge {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .04em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px;
+      background: var(--card2); border: 1px solid var(--line); color: var(--mt);
+    }
+    .badge.hi { color: var(--ac); border-color: rgba(56,182,255,.4); }
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      color: var(--mt);
+      font-size: 15px;
+    }
+    .intro strong { color: var(--tx); }
+    h2.section {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--mt);
+      margin: 28px 0 14px;
+      font-weight: 700;
+    }
+    .product {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px 20px;
+      align-items: start;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) {
+      .product { grid-template-columns: 1fr; }
+      .product .icon-col { margin: 0 auto; }
+    }
+    .icon-col img {
+      width: 112px; height: 112px;
+      object-fit: contain;
+      border-radius: 22px;
+      background: #0a1220;
+      display: block;
+    }
+    .product h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .product .role {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ac);
+      margin-bottom: 8px;
+    }
+    .product .blurb {
+      color: var(--mt);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .product .price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ok);
+      margin-bottom: 10px;
+    }
+    .product .price.soon { color: var(--gold); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--tx);
+      text-decoration: none !important;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #1a8fd4, #38b6ff);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .suite {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .suite > img {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      margin: 0 auto 18px;
+    }
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .suite-grid { grid-template-columns: 1fr; }
+    }
+    .suite-item {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .suite-item h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .suite-item h4.archie { color: var(--archie); }
+    .suite-item h4.risk { color: var(--risk); }
+    .suite-item h4.logic { color: var(--logic); }
+    .suite-item p { font-size: 12px; color: var(--mt); }
+    footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--mt);
+      font-size: 13px;
+    }
+    .note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--mt);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="brand" src="amelie-icon.png" width="96" height="96" alt="AMELIE·AI">
+      <h1>AMELIE·AI</h1>
+      <p class="tag">Construction software that runs on the device — offline first.</p>
+      <div class="badge-row">
+        <span class="badge hi">Offline first</span>
+        <span class="badge">AI optional</span>
+        <span class="badge">Microsoft Store</span>
+        <span class="badge">No forced subscription</span>
+      </div>
+    </header>
+
+    <div class="intro">
+      <strong>Get the apps from the Microsoft Store.</strong>
+      This site is information only — it does not run the full products in the browser.
+      Core planning and site tools work offline on your device. Optional AI is never required.
+    </div>
+
+    <h2 class="section">Products</h2>
+
+    <article class="product">
+      <div class="icon-col">
+        <img src="amelie-icon.png" alt="AMELIE·AI Planner">
+      </div>
+      <div class="meta">
+        <h3>AMELIE·AI Planner</h3>
+        <div class="role">Programme &amp; project planning</div>
+        <p class="blurb">
+          Construction and renovation planner for UK DIY, professional UK jobs, and international work.
+          WBS, Gantt-style timeline, costs, Autopilot, site diary, and analysis tools.
+          Your project data stays on the device.
+        </p>
+        <p class="price">Microsoft Store · One-time purchase (trial where offered) · Not a subscription</p>
+        <div class="actions">
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9nv357r0wd25" rel="noopener">Microsoft Store</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="icon-col">
+        <img src="sitemate.jpg" alt="Site Mate PRO-PLUS">
+      </div>
+      <div class="meta">
+        <h3>Site Mate · PRO-PLUS</h3>
+        <div class="role">Site documentation &amp; daily spine</div>
+        <p class="blurb">
+          Offline site documentation: RipplePlan look-ahead, method statements, diary, RFIs,
+          network views and day-on-site tools. Built for real site use — not a cloud chat app.
+        </p>
+        <p class="price">Microsoft Store · See listing for price and trial</p>
+        <div class="actions">
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9n0pwv5kzvsd?hl=en-GB&amp;gl=GB" rel="noopener">Microsoft Store</a>
+          <a class="btn" href="#contact">Support</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="icon-col">
+        <img src="rippleplan-icon.png" alt="RipplePlan">
+      </div>
+      <div class="meta">
+        <h3>RipplePlan</h3>
+        <div class="role">Short-horizon site look-ahead</div>
+        <p class="blurb">
+          The RipplePlan engine from Site Mate — on its own, at a lower price for site teams.
+          Look-ahead (about 2–8 weeks), make-ready, weather on the site pin, and indicative slip/crash views.
+          Not a full multi-year CPM tool and not a formal delay-claim package — the daily spine for the site.
+        </p>
+        <p class="price soon">Coming to Microsoft Store soon · Lower-cost option for site people</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Notify / support</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="icon-col">
+        <img src="xer-crosscheck.jpg" alt="XER CrossCheck">
+      </div>
+      <div class="meta">
+        <h3>XER CrossCheck</h3>
+        <div class="role">Programme file check</div>
+        <p class="blurb">
+          Cross-check and inspect programme / XER-style schedule data before it hits the site or the claim file.
+          Built for planners who need a second set of eyes on the logic and structure.
+        </p>
+        <p class="price soon">Microsoft Store listing when published</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Support</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="icon-col">
+        <img src="holdpoint-icon.png" alt="Hold point">
+      </div>
+      <div class="meta">
+        <h3>Hold point</h3>
+        <div class="role">Quality / stage gates</div>
+        <p class="blurb">
+          Stage-gate style hold points for construction workflows — stop, check, release.
+          Use alongside Planner and Site Mate when you need formal checkpoints on the programme.
+        </p>
+        <p class="price soon">Awaiting Microsoft Store approval · Listing link when live</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Support</a>
+        </div>
+      </div>
+    </article>
+
+    <h2 class="section">Specialist tools</h2>
+    <div class="suite">
+      <img src="suite-icons.png" alt="ARCHIE, Risk Foresight and LogicSmith icons">
+      <div class="suite-grid">
+        <div class="suite-item">
+          <h4 class="archie">ARCHIE</h4>
+          <p><strong>Forensic delay</strong> — delay analysis oriented tooling for programme disputes and forensic review.</p>
+        </div>
+        <div class="suite-item">
+          <h4 class="risk">Risk Foresight</h4>
+          <p><strong>Schedule risk</strong> — schedule risk views and foresight on the programme, not guesswork chat.</p>
+        </div>
+        <div class="suite-item">
+          <h4 class="logic">LogicSmith</h4>
+          <p><strong>Logic repair</strong> — find and repair broken or weak logic links in the network.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section">How we charge</h2>
+    <div class="intro">
+      <strong>Microsoft Store handles payment.</strong>
+      Paid apps use a <strong>one-time Store price</strong> where listed (and a Store trial when enabled).
+      There is no requirement for a monthly subscription on these core products.
+      Refunds for Store purchases go through <strong>Microsoft Store order history</strong>.
+      Technical support: email below — not for payment disputes.
+    </div>
+
+    <h2 class="section" id="contact">Contact</h2>
+    <div class="intro">
+      <strong>Support:</strong> <a href="mailto:amelie.ai.support@gmail.com">amelie.ai.support@gmail.com</a><br>
+      <strong>Licensing / partnerships:</strong> <a href="mailto:hello.amelie.ai@gmail.com">hello.amelie.ai@gmail.com</a>
+    </div>
+
+    <p class="note">
+      This website does not host the full runnable apps for free use in the browser.
+      Install from the Microsoft Store on Windows for the licensed product.
+    </p>
+
+    <footer>
+      <p>© AMELIE·AI · Always Making Every Little Improvement Easy</p>
+      <p style="margin-top:6px">Add a privacy.html on this site and link it from each Store listing.</p>
+    </footer>
+  </div>
+</body>
+</html>
